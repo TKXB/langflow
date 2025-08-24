@@ -22,6 +22,7 @@ from langflow.api.v1 import (
 )
 from langflow.api.v1.voice_mode import router as voice_mode_router
 from langflow.api.v2 import files_router as files_router_v2
+from langflow.api.custom_components_router import router as custom_components_router
 from langflow.api.v2 import mcp_router as mcp_router_v2
 
 router_v1 = APIRouter(
@@ -59,3 +60,4 @@ router = APIRouter(
 )
 router.include_router(router_v1)
 router.include_router(router_v2)
+router.include_router(custom_components_router)
